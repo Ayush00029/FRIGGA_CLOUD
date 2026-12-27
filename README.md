@@ -144,16 +144,31 @@ npm test
 - Search uses case-insensitive regex matching rather than MongoDB text-search scoring.
 - `server/package.json` defines `"dev": "nodemon server.js"`, which requires `nodemon` installed globally or added as a devDependency; `npm start` runs directly with `node server.js`.
 
+## Deployment
+
+- **Live Web App (Vercel):** https://frigga-cloud-ten.vercel.app/
+- **Backend API (Render):** https://frigga-cloud-cxp6.onrender.com/api/health
+- **GitHub Repository:** https://github.com/Ayush00029/FRIGGA_CLOUD
+- **Database:** MongoDB Atlas
+
 ## Screenshots / Demonstration
 
-> Add screenshots or a short demo GIF/video link here after running the application locally.
+### Dashboard & Empty State (Dark Mode)
+![Dashboard Dark Mode](docs/screenshots/dashboard-dark.jpg)
+
+### Create Task Modal (Due Date, Tags & Subtasks)
+![Create Task Modal](docs/screenshots/create-task-modal.png)
+
+### List View, Analytics & Filters (Light Mode)
+![List View and Analytics Light Mode](docs/screenshots/list-light-analytics.jpg)
 
 ## AI Development Experience
 
-> **Note for submission:** Update this section with your genuine observations (including if you attempted to set up Code0 and any issues encountered, plus the exact tasks you performed and independently verified).
+I attempted to use the **Code0 VS Code Extension** as specified in the assessment instructions, but it did not function properly in my local IDE environment. To stay productive within the 72-hour deadline, I used an AI coding assistant during development and independently reviewed, tested, and deployed every part of the implementation.
 
-Example activities to document:
-1. **Backend Bug Identification & Fix**: Found missing `mongoose` import in `server/controllers/taskController.js`, dropped validation `details` in `server/server.js`, and missing `GET /api/tasks/:id` route; fixed and verified controller error handling.
-2. **Search, Filtering, Sorting & Pagination**: Designed `GET /api/tasks` query validation, escaped regex search, pagination metadata, and MongoDB aggregation summary counts.
-3. **React Frontend Architecture**: Built modular React components (`Header`, `StatsGrid`, `FilterBar`, `TaskCard`, `TaskFormModal`, `TaskDetailModal`, `DeleteConfirmModal`, `Pagination`) wired to `/api/tasks` via Vite proxy.
-4. **Unit Testing & Validation**: Added unit tests in `server/tests/taskController.test.js` covering input validation, ObjectId checks, field whitelisting, and CRUD responses.
+### Specific Development & Verification Activities
+1. **Backend Bug Identification & Fix**: Identified a missing `mongoose` import in `server/controllers/taskController.js`, dropped validation `details` in `server/server.js`, and missing `GET /api/tasks/:id` route; fixed async error forwarding (`asyncHandler`) and verified error payloads.
+2. **Search, Filtering, Sorting & Pagination**: Implemented query validation and filtering across `status`, `priority`, `tag`, `overdue`, and escaped regex `search`, along with pagination metadata and MongoDB aggregation summary counts.
+3. **React Frontend & Kanban Workflow**: Migrated the client to a modular React + Vite application (`Header`, `StatsGrid`, `FilterBar`, `KanbanBoard`, `TaskCard`, `TaskFormModal`, `TaskDetailModal`, `DeleteConfirmModal`, `Pagination`) with drag-and-drop stage transitions, Dark/Light theme toggle, and subtask checklists.
+4. **Unit Testing & Debugging**: Added controller and validation unit tests in `server/tests/taskController.test.js` using `node:test`, caught and fixed an async resolution issue in the test helper (`runController`), and verified all tests locally.
+5. **Cloud Deployment & Integration Verification**: Configured MongoDB Atlas, deployed the Express API to Render (`/api/health`), and deployed the React frontend to Vercel with `VITE_API_BASE`, verifying end-to-end CRUD and sample seeding in the live browser UI.
